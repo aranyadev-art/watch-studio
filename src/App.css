@@ -1,0 +1,329 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #080d13;
+  color: #ffffff;
+  font-family: 'DM Sans', sans-serif;
+  overflow: hidden;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+/* MAIN APP */
+
+.app {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 45%, #263746 0%, #111c28 45%, #080d13 100%);
+}
+
+/* HEADER */
+
+.header {
+  position: absolute;
+  top: 25px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 34px;
+  letter-spacing: 7px;
+  color: #e6c58d;
+  font-weight: 600;
+  text-shadow: 0 0 25px #d6ad6040;
+}
+
+.header p {
+  margin-top: 8px;
+  font-size: 10px;
+  letter-spacing: 6px;
+  color: #a9bac8;
+}
+
+/* FOUR WATCH WINDOWS */
+
+.watch-grid {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  padding-top: 150px;
+}
+
+.watch-panel {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: linear-gradient(145deg, #ffffff05, #00000010);
+  border-right: 1px solid #d6ad6040;
+  border-bottom: 1px solid #d6ad6040;
+  transition: background 0.4s ease;
+}
+
+.watch-panel:nth-child(2),
+.watch-panel:nth-child(4) {
+  border-right: none;
+}
+
+.watch-panel:nth-child(3),
+.watch-panel:nth-child(4) {
+  border-bottom: none;
+}
+
+.watch-panel:hover {
+  background: linear-gradient(145deg, #d6ad6010, #ffffff05);
+}
+
+.watch-panel canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+/* USER BAR */
+
+.user-bar {
+  position: absolute;
+  top: 35px;
+  right: 45px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  color: #dce4eb;
+  font-size: 13px;
+}
+
+.user-bar button {
+  border: 1px solid #d6ad6070;
+  background: #d6ad6015;
+  color: #e6c58d;
+  padding: 9px 18px;
+  border-radius: 30px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.user-bar button:hover {
+  background: #d6ad60;
+  color: #101820;
+  box-shadow: 0 0 20px #d6ad6040;
+}
+
+/* LOGIN PAGE */
+
+.login-page {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background:
+    radial-gradient(circle at 20% 20%, #263b4c 0%, transparent 35%),
+    radial-gradient(circle at 80% 80%, #493b2b 0%, transparent 30%),
+    linear-gradient(135deg, #080d13, #142330, #080d13);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 410px;
+  padding: 48px 42px;
+  border: 1px solid #d6ad6040;
+  border-radius: 24px;
+  background: linear-gradient(145deg, #ffffff12, #ffffff05);
+  box-shadow:
+    0 25px 80px #00000070,
+    inset 0 1px 1px #ffffff18;
+  backdrop-filter: blur(20px);
+  text-align: center;
+  animation: appear 0.8s ease;
+}
+
+.login-logo {
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 22px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid #d6ad6080;
+  border-radius: 20px;
+  color: #e6c58d;
+  font-size: 36px;
+  background: #d6ad6012;
+  box-shadow: 0 0 30px #d6ad6020;
+}
+
+.login-card h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 27px;
+  letter-spacing: 4px;
+  color: #e6c58d;
+}
+
+.login-subtitle {
+  margin-top: 10px;
+  margin-bottom: 38px;
+  color: #a9bac8;
+  font-size: 10px;
+  letter-spacing: 5px;
+}
+
+.login-card form {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.login-card label {
+  margin-bottom: 9px;
+  color: #d6c5a5;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.login-card input {
+  width: 100%;
+  height: 48px;
+  margin-bottom: 24px;
+  padding: 0 16px;
+  border: 1px solid #ffffff20;
+  border-radius: 10px;
+  outline: none;
+  background: #07111c80;
+  color: #ffffff;
+  font-size: 13px;
+  transition: 0.3s ease;
+}
+
+.login-card input::placeholder {
+  color: #8293a2;
+}
+
+.login-card input:focus {
+  border-color: #d6ad60;
+  box-shadow: 0 0 15px #d6ad6025;
+}
+
+.login-button {
+  width: 100%;
+  height: 49px;
+  margin-top: 5px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #e6c58d, #b68a48);
+  color: #111820;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.login-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px #d6ad6040;
+}
+
+.login-error {
+  margin: -12px 0 16px;
+  color: #ff8585;
+  font-size: 12px;
+}
+
+.login-footer {
+  margin-top: 30px;
+  color: #8293a2;
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+
+/* ANIMATIONS */
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+  .header h1 {
+    font-size: 27px;
+  }
+
+  .user-bar {
+    top: 95px;
+    right: 20px;
+  }
+
+  .watch-grid {
+    padding-top: 150px;
+  }
+}
+
+@media (max-width: 600px) {
+  .header {
+    top: 18px;
+  }
+
+  .header h1 {
+    font-size: 21px;
+    letter-spacing: 4px;
+  }
+
+  .header p {
+    font-size: 8px;
+    letter-spacing: 4px;
+  }
+
+  .user-bar {
+    top: 85px;
+    right: 15px;
+    font-size: 11px;
+  }
+
+  .watch-grid {
+    padding-top: 140px;
+  }
+
+  .login-card {
+    padding: 38px 25px;
+  }
+
+  .login-card h1 {
+    font-size: 23px;
+  }
+}

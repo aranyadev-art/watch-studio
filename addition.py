@@ -23,7 +23,7 @@ class AdditionInput(BaseModel):
     num1: float
     num2: float
 
-@app.get("/")
+@app.api_route("/", methods=["GET", "HEAD"])
 def home():
     return {"message": "Watch Studio Backend is running"}
 

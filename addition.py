@@ -13,12 +13,12 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://localhost:5173",
-        "https://watch-studio-eta.vercel.app"
+        "https://watch-studio-eta.vercel.app",
     ],
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
 class AdditionInput(BaseModel):
     num1: float
     num2: float

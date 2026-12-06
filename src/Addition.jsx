@@ -20,7 +20,7 @@ function Addition() {
       setResult(null);
 
       const response = await fetch(
-         "https://watch-studio-2fgp.onrender.com",
+         "https://watch-studio-2fgp.onrender.com/addition",
          {
            method: "POST",
            headers: {

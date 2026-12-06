@@ -1,8 +1,13 @@
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
-app = FastAPI()
+app = FastAPI(
+    title="Watch Studio API",
+    docs_url="/docs",
+    openapi_url="/openapi.json"
+)
 
 app.add_middleware(
     CORSMiddleware,
@@ -14,6 +19,14 @@ app.add_middleware(
 class AdditionInput(BaseModel):
     num1: float
     num2: float
+
+@app.get("/")
+def home():
+    return {"message": "Watch Studio Backend is running"}
+
+@app.get("/health")
+def health():
+    return {"status": "healthy"}
 
 @app.post("/addition")
 def add_numbers(data: AdditionInput):
